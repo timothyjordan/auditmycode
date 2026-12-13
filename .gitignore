@@ -6,3 +6,5 @@ node_modules/
 !.env.example
 linear-key.txt
 .linear-key
+site/dist/
+site/.wrangler/
