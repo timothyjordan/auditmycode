@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="AuditMyCode.dev: Deep Codebase Audit">
+  <defs>
+    <pattern id="haz" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)">
+      <rect width="17" height="32" fill="#f6d619"/>
+      <rect x="17" width="15" height="32" fill="#111216"/>
+    </pattern>
+    <clipPath id="leftWall">
+      <polygon points="0,0 540,0 540,315 0,550"/>
+    </clipPath>
+    <clipPath id="rightWall">
+      <polygon points="540,0 1200,0 1200,530 540,315"/>
+    </clipPath>
+    <clipPath id="floorPlane">
+      <polygon points="0,550 540,315 1200,530 1200,630 0,630"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0c0d10"/>
+
+  <!-- Left rose-pink dashed perspective louvers -->
+  <g clip-path="url(#leftWall)" stroke="#d85c94" stroke-dasharray="10 7" stroke-width="3">
+    <line x1="-20" y1="20" x2="550" y2="115" opacity="0.65"/>
+    <line x1="-20" y1="65" x2="550" y2="145" opacity="0.3"/>
+    <line x1="-20" y1="110" x2="550" y2="175" opacity="0.65"/>
+    <line x1="-20" y1="155" x2="550" y2="205" opacity="0.3"/>
+    <line x1="-20" y1="200" x2="550" y2="235" opacity="0.65"/>
+    <line x1="-20" y1="245" x2="550" y2="265" opacity="0.3"/>
+    <line x1="-20" y1="290" x2="550" y2="295" opacity="0.65"/>
+    <line x1="-20" y1="335" x2="550" y2="325" opacity="0.3"/>
+    <line x1="-20" y1="380" x2="550" y2="355" opacity="0.65"/>
+    <line x1="-20" y1="425" x2="550" y2="385" opacity="0.3"/>
+    <line x1="-20" y1="470" x2="550" y2="415" opacity="0.65"/>
+    <line x1="-20" y1="515" x2="550" y2="445" opacity="0.3"/>
+  </g>
+
+  <!-- Right mint-teal dashed perspective louvers -->
+  <g clip-path="url(#rightWall)" stroke="#5ac8be" stroke-dasharray="10 7" stroke-width="3">
+    <line x1="530" y1="115" x2="1220" y2="20" opacity="0.6"/>
+    <line x1="530" y1="145" x2="1220" y2="65" opacity="0.25"/>
+    <line x1="530" y1="175" x2="1220" y2="110" opacity="0.6"/>
+    <line x1="530" y1="205" x2="1220" y2="155" opacity="0.25"/>
+    <line x1="530" y1="235" x2="1220" y2="200" opacity="0.6"/>
+    <line x1="530" y1="265" x2="1220" y2="245" opacity="0.25"/>
+    <line x1="530" y1="295" x2="1220" y2="290" opacity="0.6"/>
+    <line x1="530" y1="325" x2="1220" y2="335" opacity="0.25"/>
+    <line x1="530" y1="355" x2="1220" y2="380" opacity="0.6"/>
+    <line x1="530" y1="385" x2="1220" y2="425" opacity="0.25"/>
+    <line x1="530" y1="415" x2="1220" y2="470" opacity="0.6"/>
+  </g>
+
+  <!-- Gold floor perspective beams -->
+  <g clip-path="url(#floorPlane)" stroke="#e8b84b" stroke-dasharray="7 7" stroke-width="3">
+    <line x1="540" y1="315" x2="40" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="210" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="380" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="550" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="720" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="890" y2="650" opacity="0.6"/>
+    <line x1="540" y1="315" x2="1060" y2="650" opacity="0.6"/>
+  </g>
+
+  <!-- Top hazard trim -->
+  <rect width="1200" height="16" fill="url(#haz)"/>
+
+  <!-- Top-left stacked mint display -->
+  <g font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="68" fill="#5ac8be">
+    <text x="64" y="138">AUDIT</text>
+    <text x="64" y="202">YOUR</text>
+    <text x="64" y="266">CODE</text>
+  </g>
+
+  <!-- Tilted graphite frame -->
+  <g transform="rotate(-1.8 760 220)">
+    <rect x="430" y="72" width="690" height="292" rx="4" fill="#0b0d12" stroke="#363940" stroke-width="14"/>
+    <rect x="438" y="80" width="674" height="276" rx="2" fill="none" stroke="#545864" stroke-width="2"/>
+    <text x="470" y="142" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="36" fill="#ffffff">DEEP CODEBASE <tspan fill="#f6d619">AUDIT</tspan></text>
+    <text x="470" y="192" font-family="system-ui, sans-serif" font-size="22" fill="#d4d8e1">Orchestrating runbook for multiple audit skills</text>
+    <text x="470" y="224" font-family="system-ui, sans-serif" font-size="22" fill="#d4d8e1">and deterministic scanners. Read-only by default.</text>
+    <rect x="470" y="264" width="610" height="54" rx="4" fill="#000000" stroke="#5ac8be" stroke-width="2"/>
+    <text x="488" y="297" font-family="monospace" font-size="15.5" fill="#5ac8be">$ npx skills add timothyjordan/auditmycode --skill auditmycode</text>
+  </g>
+
+  <!-- Slashed hazard banner -->
+  <g transform="rotate(-1.5 600 470)">
+    <rect x="-40" y="426" width="1280" height="84" fill="url(#haz)" stroke="#000000" stroke-width="3"/>
+    <rect x="330" y="438" width="540" height="60" rx="2" fill="#ffffff"/>
+    <text x="600" y="482" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="44" fill="#e62325">AuditMyCode.dev</text>
+  </g>
+
+  <!-- Uniform gold 6-stage strip -->
+  <text x="600" y="576" text-anchor="middle" font-family="monospace" font-size="18" fill="#e8b84b" letter-spacing="2">00 PRE-SCAN  -&gt;  01 LEDGER  -&gt;  02 HUNTERS  -&gt;  03 REFUTE-OR-PROMOTE  -&gt;  04 REPORT  -&gt;  05 HUMAN GATE</text>
+</svg>

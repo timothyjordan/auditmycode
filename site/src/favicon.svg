@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AuditMyCode">
+  <defs>
+    <pattern id="hazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)">
+      <rect width="8" height="16" fill="#f6d619"/>
+      <rect x="8" width="8" height="16" fill="#111216"/>
+    </pattern>
+  </defs>
+  <rect width="64" height="64" rx="8" fill="url(#hazard)"/>
+  <rect x="7" y="13" width="50" height="38" rx="3" fill="#ffffff"/>
+  <path d="M25 22 L17 42 M33 22 L46 32 L33 42" stroke="#e62325" stroke-width="6.2" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+</svg>

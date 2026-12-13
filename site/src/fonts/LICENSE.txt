@@ -1,0 +1,15 @@
+Self-Hosted Website Fonts — Third-Party Licenses
+
+1. Chakra Petch (chakra-petch-700.woff2)
+   Copyright 2018 The Chakra Petch Project Authors (https://github.com/cadsondemak/chakra-petch)
+   License: SIL Open Font License, Version 1.1 (OFL-1.1)
+
+2. IBM Plex Sans (ibm-plex-sans-400.woff2, ibm-plex-sans-500.woff2, ibm-plex-sans-600.woff2)
+   Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
+   License: SIL Open Font License, Version 1.1 (OFL-1.1)
+
+3. JetBrains Mono (jetbrains-mono-400.woff2, jetbrains-mono-500.woff2, jetbrains-mono-700.woff2)
+   Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+   License: SIL Open Font License, Version 1.1 (OFL-1.1)
+
+Full SIL Open Font License 1.1 text: https://openfontlicense.org/open-font-license-official-text/
