@@ -183,9 +183,9 @@ In a fresh chat session, you can simply tell the agent:
 
 > [!NOTE]
 > The templates below were the initial research drafts that seeded the shipped skill in this repository. For live execution, use the authoritative bundled files:
-> - **Skill orchestrator:** [`skills/codebase-deep-audit/SKILL.md`](../skills/codebase-deep-audit/SKILL.md)
-> - **Canonical `findings.json` schema & validator:** [`skills/codebase-deep-audit/references/verifier-and-consolidator.md`](../skills/codebase-deep-audit/references/verifier-and-consolidator.md) and [`skills/codebase-deep-audit/scripts/validate-findings.mjs`](../skills/codebase-deep-audit/scripts/validate-findings.mjs)
-> - **Tracker-agnostic filing adapters:** [`skills/codebase-deep-audit/references/issue-filing-adapters.md`](../skills/codebase-deep-audit/references/issue-filing-adapters.md)
+> - **Skill orchestrator:** [`skills/auditmycode/SKILL.md`](../skills/auditmycode/SKILL.md)
+> - **Canonical `findings.json` schema & validator:** [`skills/auditmycode/references/verifier-and-consolidator.md`](../skills/auditmycode/references/verifier-and-consolidator.md) and [`skills/auditmycode/scripts/validate-findings.mjs`](../skills/auditmycode/scripts/validate-findings.mjs)
+> - **Tracker-agnostic filing adapters:** [`skills/auditmycode/references/issue-filing-adapters.md`](../skills/auditmycode/references/issue-filing-adapters.md)
 
 ### A. Canonical `findings.json` Schema (Validated by `validate-findings.mjs`)
 
@@ -222,15 +222,15 @@ In a fresh chat session, you can simply tell the agent:
 
 ### B. Initial Research Draft: Master Codebase Audit Prompt
 
-*(Historical research draft — use [`skills/codebase-deep-audit/SKILL.md`](../skills/codebase-deep-audit/SKILL.md) rather than saving this condensed draft as a skill.)*
+*(Historical research draft — use [`skills/auditmycode/SKILL.md`](../skills/auditmycode/SKILL.md) rather than saving this condensed draft as a skill.)*
 
 ```markdown
 ---
-name: codebase-deep-audit
+name: auditmycode
 description: Run a multi-phase, adversarially verified full-codebase audit across security, correctness, data storage, and architecture, outputting Linear-ready findings.
 ---
 
-# Full-Codebase Deep Audit Protocol
+# AuditMyCode Protocol
 
 You are orchestrating a **read-only, evidence-backed deep audit** of this repository. Do NOT modify application code during the audit. All outputs go to `.audit/<YYYY-MM-DD>/`.
 

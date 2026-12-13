@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency validator for codebase-deep-audit artifacts.
+ * Zero-dependency validator for auditmycode artifacts.
  * Usage:
  *   node validate-findings.mjs ledger   <path/to/coverage-ledger.json>
  *   node validate-findings.mjs findings <path/to/findings.json>

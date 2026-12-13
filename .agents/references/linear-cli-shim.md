@@ -2,7 +2,7 @@
 
 When a Linear MCP server is connected in the current session, use the MCP tools directly. When no Linear MCP server is connected (such as in a remote cloud or Antigravity workspace without interactive MCP OAuth), bootstrap and use `.agents/references/linear-cli.mjs`.
 
-Default Linear project hint for this repository: `codebase-deep-audit`.
+Default Linear project hint for this repository: `auditmycode`.
 
 ## Sharing a key across all chats in a project
 
