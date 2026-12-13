@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency universal issue body renderer for codebase-deep-audit.
+ * Zero-dependency universal issue body renderer for auditmycode.
  * Ensures Linear, GitHub Issues, Jira, and local exports never drift in format.
  *
  * Usage:

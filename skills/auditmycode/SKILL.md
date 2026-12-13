@@ -1,21 +1,21 @@
 ---
-name: codebase-deep-audit
-description: Orchestrate a multi-stage, multi-agent deep audit of an existing codebase across security, data storage, correctness, architecture, and spec truthfulness. Combines deterministic CLI pre-scans, installed third-party audit skills, coverage-led parallel hunting, fresh adversarial verification, and a human review gate before optionally filing clustered issues to any tracker—or autonomous audit-to-green-PRs remediation when explicitly invoked with 'almost-yolo' (/codebase-deep-audit almost-yolo).
+name: auditmycode
+description: Orchestrate a multi-stage, multi-agent deep audit of an existing codebase across security, data storage, correctness, architecture, and spec truthfulness. Combines deterministic CLI pre-scans, installed third-party audit skills, coverage-led parallel hunting, fresh adversarial verification, and a human review gate before optionally filing clustered issues to any tracker—or autonomous audit-to-green-PRs remediation when explicitly invoked with 'almost-yolo' (/auditmycode almost-yolo).
 license: Apache-2.0
 compatibility: Requires bash, git, and Node.js 18+ for bundled pre-scan, validation, and rendering scripts. Optional CLI scanners (opengrep/semgrep, gitleaks, trivy, zizmor, jscpd, knip, vulture, ruff) are auto-detected.
 ---
 
-# Codebase Deep Audit (Multi-Stage, Multi-Agent Orchestrator)
+# AuditMyCode (Multi-Stage, Multi-Agent Codebase Audit)
 
 Run an **evidence-backed, holistic audit** of an existing repository—ideal for codebases with unreviewed PR history, agentic/AI-generated code, or accumulated design and data-storage debt.
 
 ## Execution Modes
 
 - **Default (`standard` or `deep` — read-only):** Run Stages 0–4 read-only and **STOP at Stage 5** (Human Review Gate) before editing code or filing issues.
-- **`almost-yolo` (autonomous audit -> priority fixes -> green PRs):** Triggered **only** when the user explicitly passes `almost-yolo` (e.g., `/codebase-deep-audit almost-yolo`, `$codebase-deep-audit almost-yolo`, or asks for `almost-yolo` mode). Read `<skill-dir>/references/almost-yolo.md` **immediately** before Stage 0, run Stages 0–4 read-only without interactive scoping prompts, then skip the Stage 5 stop gate and execute `<skill-dir>/references/almost-yolo.md` (harness-smart multi-agent & persistent loop to fix confirmed issues in priority order, obey repo workflow rules, open PRs and address reviews until green, never merge, and deliver a plain-language <5-sentence PR summary plus merge risks/user-facing changes).
+- **`almost-yolo` (autonomous audit -> priority fixes -> green PRs):** Triggered **only** when the user explicitly passes `almost-yolo` (e.g., `/auditmycode almost-yolo`, `$auditmycode almost-yolo`, or asks for `almost-yolo` mode). Read `<skill-dir>/references/almost-yolo.md` **immediately** before Stage 0, run Stages 0–4 read-only without interactive scoping prompts, then skip the Stage 5 stop gate and execute `<skill-dir>/references/almost-yolo.md` (harness-smart multi-agent & persistent loop to fix confirmed issues in priority order, obey repo workflow rules, open PRs and address reviews until green, never merge, and deliver a plain-language <5-sentence PR summary plus merge risks/user-facing changes).
 
 > **Core Invariants**
-> 1. **Read-only by default (Stages 0–4):** Never modify tracked repository source files during Stages 0–4. Only enter code remediation/PR creation if the user explicitly invoked `almost-yolo` mode. Write all working state and reports to the audit output directory (default: `<repo>/.audit/<YYYY-MM-DD>-run-<N>/` if `.audit/` is gitignored, otherwise a per-user directory such as `${XDG_CACHE_HOME:-$HOME/.cache}/codebase-deep-audit/<repo-name>/<YYYY-MM-DD>-run-<N>/`, `mktemp -d`, or your session scratch directory—never a predictable shared `/tmp/<fixed-name>` path).
+> 1. **Read-only by default (Stages 0–4):** Never modify tracked repository source files during Stages 0–4. Only enter code remediation/PR creation if the user explicitly invoked `almost-yolo` mode. Write all working state and reports to the audit output directory (default: `<repo>/.audit/<YYYY-MM-DD>-run-<N>/` if `.audit/` is gitignored, otherwise a per-user directory such as `${XDG_CACHE_HOME:-$HOME/.cache}/auditmycode/<repo-name>/<YYYY-MM-DD>-run-<N>/`, `mktemp -d`, or your session scratch directory—never a predictable shared `/tmp/<fixed-name>` path).
 > 2. **Deterministic tools before LLMs:** Run fast static scanners and Git forensics first so agent reasoning focuses on semantic flaws, business logic, data integrity, and architecture.
 > 3. **Adversarial separation:** The agent that proposes a finding **must never** be the agent that confirms it.
 > 4. **Human gate by default:** In default mode, never auto-file issues into Linear, GitHub, or Jira without first presenting the consolidated report and asking the user which findings to file and where. In explicit `almost-yolo` mode, never merge PRs and never violate repository workflow rules.
@@ -24,7 +24,7 @@ Run an **evidence-backed, holistic audit** of an existing repository—ideal for
 
 ## Bundled Resources & Harness Portability
 
-Resolve all bundled script and reference paths relative to `<skill-dir>` (the directory containing this `SKILL.md`, e.g., `~/.claude/skills/codebase-deep-audit`, or via your harness's skill-resource reader such as Antigravity's `get_skill_resources`). Do **not** assume the current working directory is `<skill-dir>`—your working directory is the repository under audit.
+Resolve all bundled script and reference paths relative to `<skill-dir>` (the directory containing this `SKILL.md`, e.g., `~/.claude/skills/auditmycode`, or via your harness's skill-resource reader such as Antigravity's `get_skill_resources`). Do **not** assume the current working directory is `<skill-dir>`—your working directory is the repository under audit.
 
 - `<skill-dir>/scripts/prescan.sh` — Auto-detects repo stack, Git churn hotspots, and installed deterministic CLI scanners; runs them safely (`umask 077`, redacted secrets, separated stderr) and writes structured outputs.
 - `<skill-dir>/scripts/validate-findings.mjs` — Zero-dependency Node.js validator for `coverage-ledger.json` and `findings.json`.

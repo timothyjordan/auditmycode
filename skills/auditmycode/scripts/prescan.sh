@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deterministic, read-only pre-scan & Git forensics collector for codebase-deep-audit.
+# Deterministic, read-only pre-scan & Git forensics collector for auditmycode.
 # Usage: bash prescan.sh [--allow-repo-exec] <repo-root> <output-dir>
 set -uo pipefail
 
