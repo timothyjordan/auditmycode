@@ -63,7 +63,8 @@
   --color-frame-bevel: #545864;
   --color-hazard-yellow: #f6d619;
   --color-clearance-red: #e62325;
-  --color-clearance-red-hover: #ff3235;
+  --color-clearance-red-btn: #c81b1d;
+  --color-clearance-red-hover: #a61416;
   --color-louver-mint: #5ac8be;
   --color-louver-rose: #d85c94;
   --color-louver-gold: #e8b84b;
@@ -163,6 +164,12 @@ a:hover {
   border-radius: var(--radius-xs);
 }
 
+.skip-link:hover,
+.skip-link:focus {
+  color: #111216;
+  background: #ffe44d;
+}
+
 .skip-link:focus {
   left: 16px;
 }
@@ -254,7 +261,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.25;
-  border-radius: 1px;
+  border-radius: var(--radius-xs);
 }
 
 .nav-links {
@@ -692,7 +699,7 @@ a:hover {
 }
 
 .copy-btn-primary {
-  background: var(--color-clearance-red);
+  background: var(--color-clearance-red-btn);
   color: var(--color-knockout-white);
 }
 
@@ -794,7 +801,7 @@ a:hover {
    BELOW-THE-FOLD LANDING SECTIONS (Calm surfaces, high legibility)
    ================================================================ */
 .section {
-  padding-block: 56px;
+  padding: 56px 0;
   border-top: 1px solid var(--color-border-subtle);
 }
 
@@ -958,6 +965,7 @@ a:hover {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  padding: 8px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   background: var(--color-deck-surface);
@@ -1043,7 +1051,7 @@ td code {
 .doc-masthead {
   border-bottom: 1px solid var(--color-border-subtle);
   background: linear-gradient(180deg, #12151f 0%, var(--color-broadcast-void) 100%);
-  padding-block: 36px 28px;
+  padding: 36px 0 28px;
 }
 
 .doc-masthead-inner {

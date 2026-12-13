@@ -4,11 +4,13 @@ description: 1986 broadcast videocassette and hazard-clearance visual system for
 colors:
   broadcast-void: "#0c0d10"
   deck-surface: "#12141b"
+  deck-elevated: "#171a24"
   frame-graphite: "#363940"
   frame-bevel: "#545864"
   hazard-yellow: "#f6d619"
   clearance-red: "#e62325"
-  clearance-red-hover: "#ff3235"
+  clearance-red-btn: "#c81b1d"
+  clearance-red-hover: "#a61416"
   louver-mint: "#5ac8be"
   louver-rose: "#d85c94"
   louver-gold: "#e8b84b"
@@ -18,25 +20,25 @@ colors:
   knockout-white: "#ffffff"
 typography:
   poster-display:
-    fontFamily: "\"Chakra Petch\", \"Arial Black\", Impact, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 0.94
+    fontFamily: "\"Chakra Petch\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "4.25rem"
+    fontWeight: 700
+    lineHeight: 0.92
     letterSpacing: "0.04em"
   banner-display:
-    fontFamily: "\"Chakra Petch\", \"Arial Black\", Impact, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 800
-    lineHeight: 1.05
+    fontFamily: "\"Chakra Petch\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 700
+    lineHeight: 1.08
     letterSpacing: "0.02em"
   section-heading:
-    fontFamily: "\"Chakra Petch\", \"Space Grotesk\", ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "\"Chakra Petch\", ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "0.02em"
   body:
-    fontFamily: "\"IBM Plex Sans\", \"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
@@ -61,30 +63,28 @@ spacing:
   2xl: "64px"
 components:
   button-copy-primary:
-    backgroundColor: "{colors.clearance-red}"
+    backgroundColor: "{colors.clearance-red-btn}"
     textColor: "{colors.knockout-white}"
     rounded: "{rounded.xs}"
-    padding: "4px 10px"
+    padding: "5px 11px"
   button-copy-primary-hover:
     backgroundColor: "{colors.clearance-red-hover}"
   button-copy-secondary:
     backgroundColor: "#272a34"
     textColor: "{colors.ink-primary}"
     rounded: "{rounded.xs}"
-    padding: "4px 10px"
+    padding: "5px 11px"
   hazard-wordmark:
     backgroundColor: "{colors.knockout-white}"
     textColor: "{colors.clearance-red}"
     rounded: "{rounded.xs}"
-    padding: "2px 8px"
+    padding: "1px 8px"
   card-surface:
     backgroundColor: "{colors.deck-surface}"
     textColor: "{colors.ink-primary}"
     rounded: "{rounded.md}"
-    padding: "20px"
+    padding: "22px"
 ---
-
-<!-- SEED: established with the user from the approved A+C visual prototype before site implementation; refresh via `/impeccable document` once `site/` is built to generate `.impeccable/design.json` from rendered tokens. -->
 
 # Design System: AuditMyCode.dev
 

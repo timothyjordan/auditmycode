@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T22:18:00Z",
+  "title": "Design System: AuditMyCode.dev",
+  "extensions": {
+    "colorMeta": {
+      "broadcast-void": { "role": "neutral", "displayName": "Broadcast Void", "canonical": "#0c0d10", "tonalRamp": ["#060709", "#0c0d10", "#12141b", "#1b1e28", "#2d313d", "#545864", "#94a3b8", "#f4f6fa"] },
+      "deck-surface": { "role": "neutral", "displayName": "Deck Surface", "canonical": "#12141b", "tonalRamp": ["#0a0b0f", "#12141b", "#171a24", "#242836", "#363940", "#5a6070", "#9ba3b5", "#e2e6f0"] },
+      "hazard-yellow": { "role": "primary", "displayName": "Hazard Yellow", "canonical": "#f6d619", "tonalRamp": ["#3a3104", "#665607", "#99820a", "#cca90e", "#f6d619", "#fae252", "#fcee91", "#fef8cc"] },
+      "clearance-red": { "role": "primary", "displayName": "Clearance Red", "canonical": "#e62325", "tonalRamp": ["#3b0708", "#6e0d0f", "#a61416", "#c81b1d", "#e62325", "#f0585a", "#f79495", "#fdd4d5"] },
+      "louver-mint": { "role": "secondary", "displayName": "Louver Mint", "canonical": "#5ac8be", "tonalRamp": ["#0c2e2b", "#16504b", "#247c75", "#3ba39b", "#5ac8be", "#84dad2", "#b3eae5", "#def7f5"] },
+      "louver-rose": { "role": "secondary", "displayName": "Louver Rose", "canonical": "#d85c94", "tonalRamp": ["#381023", "#641e3e", "#942e5c", "#b84478", "#d85c94", "#e385b0", "#efb3cf", "#fae0ec"] },
+      "louver-gold": { "role": "secondary", "displayName": "Louver Gold", "canonical": "#e8b84b", "tonalRamp": ["#3b2c0b", "#694f14", "#9a7420", "#c49632", "#e8b84b", "#f0cb75", "#f6dfa8", "#fcf2d9"] }
+    },
+    "typographyMeta": {
+      "poster-display": { "displayName": "Poster Display", "purpose": "Top-left stacked AUDIT / YOUR / CODE display in landing hero." },
+      "banner-display": { "displayName": "Banner Display", "purpose": "Slashed yellow-and-black hazard banner AuditMyCode.dev wordmark." },
+      "section-heading": { "displayName": "Section Heading", "purpose": "Below-the-fold section and documentation H2 headings." },
+      "body": { "displayName": "Body", "purpose": "Primary technical reading copy capped at 68ch." },
+      "mono": { "displayName": "Mono", "purpose": "CLI commands, stage indices, version badges, and agent links." }
+    },
+    "shadows": [
+      { "name": "hero-frame", "value": "0 22px 48px rgba(0, 0, 0, 0.85), inset 0 0 0 2px #545864", "purpose": "Structural depth for the tilted dark-graphite hero bezel." },
+      { "name": "hazard-banner", "value": "0 14px 36px rgba(0, 0, 0, 0.72)", "purpose": "Elevation separating the canted hazard banner over the louver canvas." }
+    ],
+    "motion": [
+      { "name": "tracking-sweep", "value": "7.5s linear infinite", "purpose": "Subtle VHS tracking bar glide across landing hero only; disabled on reduced motion or TRACKING: CLEAN." },
+      { "name": "tape-stutter", "value": "180ms steps(2, end) 2", "purpose": "Two-frame stutter on COPY confirmation (CO-CO-COPIED!)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "hero-split", "value": "820px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hazard Brand Lockup",
+      "kind": "nav",
+      "refersTo": "hazard-wordmark",
+      "description": "Signature yellow-and-black diagonal hazard stripe border enclosing a crisp white plaque and red camel-case AuditMyCode wordmark.",
+      "html": "<span class=\"ds-brand-frame\"><span class=\"ds-brand-plaque\">AuditMyCode</span></span>",
+      "css": ".ds-brand-frame { display: inline-flex; padding: 3px 6px; border-radius: 2px; border: 1px solid #000; background: repeating-linear-gradient(-52deg, #f6d619 0 8px, #111216 8px 15px); } .ds-brand-plaque { background: #fff; color: #e62325; padding: 1px 8px; border-radius: 2px; font-family: \"Chakra Petch\", sans-serif; font-weight: 700; font-size: 14px; }"
+    },
+    {
+      "name": "Primary Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy-primary",
+      "description": "High-contrast WCAG AA clearance-red action button for the coding-agent command snippet.",
+      "html": "<button class=\"ds-copy-primary\" type=\"button\">COPY</button>",
+      "css": ".ds-copy-primary { background: #c81b1d; color: #fff; border: 0; border-radius: 2px; padding: 5px 11px; font-family: \"JetBrains Mono\", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; } .ds-copy-primary:hover { background: #a61416; } .ds-copy-primary:focus-visible { outline: 2px solid #f6d619; outline-offset: 2px; }"
+    },
+    {
+      "name": "Stops Before Merge Badge",
+      "kind": "chip",
+      "refersTo": "hazard-wordmark",
+      "description": "High-salience hazard-framed warning badge marking the Stage 6 almost-yolo merge boundary.",
+      "html": "<span class=\"ds-hazard-badge\"><span class=\"ds-hazard-badge-inner\">STOPS BEFORE MERGE</span></span>",
+      "css": ".ds-hazard-badge { display: inline-flex; padding: 2px 4px; border-radius: 2px; background: repeating-linear-gradient(-52deg, #f6d619 0 8px, #111216 8px 15px); } .ds-hazard-badge-inner { background: #fff; color: #e62325; padding: 1px 7px; font-family: \"JetBrains Mono\", monospace; font-size: 12px; font-weight: 700; }"
+    },
+    {
+      "name": "Deck Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat tonal card used below the fold for runbook components and Read-Only vs. Almost-Yolo modes.",
+      "html": "<div class=\"ds-card\"><h3>Deterministic pre-scans first</h3><p>Runs static scanners and Git churn forensics before any LLM reads code.</p></div>",
+      "css": ".ds-card { background: #12141b; color: #f4f6fa; border: 1px solid rgba(255,255,255,0.13); border-radius: 8px; padding: 22px; font-family: \"IBM Plex Sans\", sans-serif; } .ds-card h3 { margin: 0 0 8px; font-family: \"Chakra Petch\", sans-serif; font-size: 18px; } .ds-card p { margin: 0; color: #d4d8e1; font-size: 15px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "1986 Broadcast Clearance Tape",
+    "overview": "AuditMyCode.dev draws from 1985 to 1987 Max Headroom broadcast packaging and videocassette cover design without ever depicting a character, face, sunglasses, or avatar.",
+    "keyCharacteristics": [
+      "Zero avatar or mascot face; architectural broadcast geometry and hardware trim carry the entire theme.",
+      "Signature yellow-and-black diagonal hazard stripes (-52deg) paired with crisp white knockout boxes and bold red camel-case type (AuditMyCode, AuditMyCode.dev).",
+      "Deliberate, bounded VHS glitches with a visible navbar TRACKING control and automatic prefers-reduced-motion compliance.",
+      "Crisp split between expressive Persuade hero and calm Read documentation columns."
+    ],
+    "rules": [
+      { "name": "The Clearance Salience Rule", "body": "Reserve the yellow-and-black diagonal hazard stripe container for brand lockups, the 10px top page trim, and high-salience safety/warning badges.", "section": "colors" },
+      { "name": "The Calm Column Rule", "body": "Scanlines, tracking sweeps, chroma text-shadow, and canvas motion belong strictly inside the landing hero and explicit visual dividers.", "section": "colors" }
+    ],
+    "dos": [
+      "Do use camel case AuditMyCode in the navbar lockup and AuditMyCode.dev in the hero hazard banner.",
+      "Do keep the 6-stage hero strip uniform in Louver Gold (#e8b84b) with identical weight on every stage.",
+      "Do keep the bottom 6px VHS head-switch color strip strictly static (no horizontal wiggle).",
+      "Do keep 1 · Install skill unchanged when toggling between READ-ONLY and ALMOST-YOLO, swapping only 2 · Give to your coding agent."
+    ],
+    "donts": [
+      "Don't include any Max Headroom face, portrait, sunglasses, silhouette, or avatar anywhere on the site.",
+      "Don't abbreviate the brand mark to AMC in the navbar or favicon.",
+      "Don't use NEVER AUTO-MERGES; use STOPS BEFORE MERGE consistently.",
+      "Don't use em-dashes (—) or spaced hyphen substitutes in site copy or documentation."
+    ]
+  }
+}
