@@ -30,7 +30,7 @@ AuditMyCode is not a single monolithic review prompt or a standalone scanner. It
 
 ## Operating Context
 
-- Installed across Agent Skills-compatible coding harnesses via `npx skills add timothyjordan/auditmycode --skill auditmycode`.
+- Installed across Agent Skills-compatible coding harnesses via `npx skills add timothyjordan/auditmycode`.
 - Invoked inside an existing repository as `/auditmycode` (default read-only audit stopping at Stage 5 Human Gate) or `/auditmycode almost-yolo` (autonomous priority remediation to green PRs, always stopping before merge).
 - Sits alongside sibling developer-tool sites `testbotpro.dev` and `ghostrail.dev`, sharing their playful-yet-rigorous indie engineering tone and agent-friendly footer conventions.
 - Deployed as a Cloudflare Worker (`auditmycode`) on the active `auditmycode.dev` Cloudflare zone via GitHub Actions.

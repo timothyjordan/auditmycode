@@ -9,7 +9,7 @@ By default, AuditMyCode runs strictly read-only across security, data storage, c
 1. Install the skill once:
 
 ```bash
-npx skills add timothyjordan/auditmycode --skill auditmycode
+npx skills add timothyjordan/auditmycode
 ```
 
 2. Give the command to your coding agent:

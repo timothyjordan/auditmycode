@@ -35,7 +35,7 @@ Running `/auditmycode` (or `$auditmycode` on OpenAI Codex) executes Stages 0 thr
 
 ```bash
 # 1. Install the skill once across compatible harnesses
-npx skills add timothyjordan/auditmycode --skill auditmycode
+npx skills add timothyjordan/auditmycode
 ```
 
 ```text

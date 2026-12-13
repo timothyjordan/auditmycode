@@ -168,7 +168,7 @@ Tactile broadcast hardware depth rather than soft SaaS blur shadows.
 
 - **Top Navigation Bar:** Sticky dark translucent header (`rgba(12, 13, 16, 0.82)` with subtle blur) directly under the 10px top hazard trim. Left: `AuditMyCode` hazard-stripe + white-knockout + red-text lockup linking to `/`. Right: `How It Works` link (`/how-it-works`), GitHub link with inline GitHub mark (`timothyjordan/auditmycode`), `v0.1.0 · ALPHA` mono badge, and compact `TRACKING` toggle button (`aria-pressed`).
 - **Tilted Hero Quick Start Frame:** Contains `DEEP CODEBASE AUDIT` headline, one-paragraph runbook summary, segmented `READ-ONLY` / `ALMOST-YOLO` tab switcher (`role="tablist"`), and two copyable command rows:
-  1. `1 · Install skill`: fixed command (`npx skills add timothyjordan/auditmycode --skill auditmycode`) with secondary `COPY` button.
+  1. `1 · Install skill`: fixed command (`npx skills add timothyjordan/auditmycode`) with secondary `COPY` button.
   2. `2 · Give to your coding agent`: toggles between `/auditmycode` (mint border/text, `strictly read-only · stops at report`) and `/auditmycode almost-yolo` (hazard-yellow border/text, `fixes to green PRs · stops before merge`) with primary red `COPY` button (`CO-CO-COPIED!` two-frame stutter when motion is enabled).
 - **Slashed Hazard Banner:** Full-bleed `-1.5deg` yellow-and-black hazard bar framing the white knockout `AuditMyCode.dev` plaque.
 - **Uniform 6-Stage Strip:** Centered single-row/wrapping mono flow (`00 PRE-SCAN -> 01 LEDGER -> 02 HUNTERS -> 03 REFUTE-OR-PROMOTE -> 04 REPORT -> 05 HUMAN GATE`) set uniformly in Louver Gold (`#e8b84b`) with identical weight across every stage.

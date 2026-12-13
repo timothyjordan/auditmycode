@@ -94,7 +94,7 @@ test("landing page satisfies navigation, hero, brand, and copy invariants", () =
   assert.match(html, /AUDIT<br>YOUR<br>CODE/);
   assert.match(html, /DEEP CODEBASE <span[^>]*>AUDIT<\/span>/);
   assert.match(html, /orchestrating runbook for multiple audit skills/i);
-  assert.match(html, /npx skills add timothyjordan\/auditmycode --skill auditmycode/);
+  assert.match(html, /npx skills add timothyjordan\/auditmycode/);
   assert.match(html, />\/auditmycode</);
   assert.match(html, />AuditMyCode\.dev</);
   assert.match(html, /STOPS BEFORE MERGE/);
@@ -137,7 +137,9 @@ test("no forbidden legacy strings or em-dashes exist in generated HTML, Markdown
     assert.doesNotMatch(content, /NEVER AUTO-MERGES/i, `Found forbidden phrase in ${rel}`);
     assert.doesNotMatch(content, /NOW ON NPX SKILLS/i, `Found forbidden phrase in ${rel}`);
     assert.doesNotMatch(content, /ZERO AVATAR/i, `Found forbidden phrase in ${rel}`);
+    assert.doesNotMatch(content, /--skill\s+auditmycode/i, `Found redundant --skill auditmycode flag in ${rel}`);
   }
+  assert.doesNotMatch(readDist("js/site.js"), /--skill\s+auditmycode/i, "Found redundant --skill auditmycode flag in js/site.js");
 });
 
 test("sitemap.xml, sitemap.md, and llms.txt use canonical no-trailing-slash /how-it-works URL", () => {
@@ -150,7 +152,7 @@ test("sitemap.xml, sitemap.md, and llms.txt use canonical no-trailing-slash /how
   assert.doesNotMatch(xml, /\/how-it-works\/<\/loc>/);
   assert.match(smMd, /https:\/\/auditmycode\.dev\/how-it-works\.md/);
   assert.match(llms, /https:\/\/auditmycode\.dev\/how-it-works\.md/);
-  assert.match(llms, /npx skills add timothyjordan\/auditmycode --skill auditmycode/);
+  assert.match(llms, /npx skills add timothyjordan\/auditmycode/);
 });
 
 test("wrangler.jsonc and _headers match the Cloudflare Workers Static Assets contract", () => {
