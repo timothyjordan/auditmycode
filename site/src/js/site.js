@@ -312,7 +312,7 @@ function initQuickStart() {
 
   if (copyInstallBtn) {
     copyInstallBtn.addEventListener("click", async () => {
-      const ok = await copyText("npx skills add timothyjordan/auditmycode --skill auditmycode");
+      const ok = await copyText("npx skills add timothyjordan/auditmycode");
       if (ok) {
         animateCopyButton(copyInstallBtn, "CO-CO-COPIED!");
       } else {

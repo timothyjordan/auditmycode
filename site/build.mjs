@@ -331,7 +331,7 @@ function renderLandingPage() {
                     <span>1 · Install skill</span>
                   </div>
                   <div class="cmd-row">
-                    <code class="cmd-code"><span class="cmd-prompt">$ </span>npx skills add timothyjordan/auditmycode --skill auditmycode</code>
+                    <code class="cmd-code"><span class="cmd-prompt">$ </span>npx skills add timothyjordan/auditmycode</code>
                     <button id="copyInstallBtn" type="button" class="copy-btn copy-btn-secondary">COPY</button>
                   </div>
                 </div>
@@ -661,7 +661,7 @@ function renderLlmsTxt() {
 
 Install once:
 \`\`\`bash
-npx skills add timothyjordan/auditmycode --skill auditmycode
+npx skills add timothyjordan/auditmycode
 \`\`\`
 
 Run read-only audit (default; stops at Stage 5 before filing issues):

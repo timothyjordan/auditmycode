@@ -9,7 +9,7 @@ By default, audits are **strictly read-only** and stop after generating `AUDIT-R
 Install with the Skills CLI (works across Agent Skills-compatible coding agents):
 
 ```bash
-npx skills add timothyjordan/auditmycode --skill auditmycode
+npx skills add timothyjordan/auditmycode
 ```
 
 Or copy [`skills/auditmycode/`](skills/auditmycode/) directly into your agent's skills directory (for example `~/.claude/skills/auditmycode/` or `~/.agents/skills/auditmycode/`).

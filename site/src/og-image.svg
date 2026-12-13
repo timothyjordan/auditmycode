@@ -77,7 +77,7 @@
     <text x="470" y="192" font-family="system-ui, sans-serif" font-size="22" fill="#d4d8e1">Orchestrating runbook for multiple audit skills</text>
     <text x="470" y="224" font-family="system-ui, sans-serif" font-size="22" fill="#d4d8e1">and deterministic scanners. Read-only by default.</text>
     <rect x="470" y="264" width="610" height="54" rx="4" fill="#000000" stroke="#5ac8be" stroke-width="2"/>
-    <text x="488" y="297" font-family="monospace" font-size="15.5" fill="#5ac8be">$ npx skills add timothyjordan/auditmycode --skill auditmycode</text>
+    <text x="492" y="298" font-family="monospace" font-size="19.5" fill="#5ac8be">$ npx skills add timothyjordan/auditmycode</text>
   </g>
 
   <!-- Slashed hazard banner -->
