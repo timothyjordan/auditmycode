@@ -230,7 +230,7 @@ name: auditmycode
 description: Run a multi-phase, adversarially verified full-codebase audit across security, correctness, data storage, and architecture, outputting Linear-ready findings.
 ---
 
-# Full-Codebase Deep Audit Protocol
+# AuditMyCode Protocol
 
 You are orchestrating a **read-only, evidence-backed deep audit** of this repository. Do NOT modify application code during the audit. All outputs go to `.audit/<YYYY-MM-DD>/`.
 

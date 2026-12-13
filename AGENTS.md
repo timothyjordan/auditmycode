@@ -4,11 +4,11 @@
 
 ## This project
 
-**codebase-deep-audit**: Multi-stage, multi-agent Agent Skill for deep, evidence-backed codebase audits and optional autonomous green-PR remediation. (Package manager: `unknown`)
+**AuditMyCode** (`auditmycode`): Multi-stage, multi-agent Agent Skill for deep, evidence-backed codebase audits and optional autonomous green-PR remediation. (Package manager: `unknown`)
 
 | Action | Command |
 |---|---|
-| Unit tests | `node --test skills/codebase-deep-audit/scripts/*.test.mjs` |
+| Unit tests | `node --test skills/auditmycode/scripts/*.test.mjs` |
 
 ## Context map
 
@@ -32,13 +32,13 @@
 
 4. **Verification oracle:** Verify against written specs as a black-box oracle rather than mirroring implementation details.
 
-5. **Pre-commit checks:** Run `node --test skills/codebase-deep-audit/scripts/*.test.mjs` and confirm green output before committing.
+5. **Pre-commit checks:** Run `node --test skills/auditmycode/scripts/*.test.mjs` and confirm green output before committing.
 
 6. **Commit and push cadence:** Commit atomically after each completed plan task; push the feature branch once all planned tasks and local checks pass.
 
 7. **PR and merge gate:** Push feature branch when automated checks pass, open a PR with step-by-step verification instructions, monitor for roborev feedback, fix any issues, and notify the user with a plain-language summary when green. Never merge without explicit user approval. Confirm GitHub Actions checks pass.
 
-8. **Issue tracking:** Track all work in Linear (project: `codebase-deep-audit`) through `Todo` -> `In Progress` -> `In Review` -> `Done`. Reference exact issue IDs in commits and PRs only when directly addressed.
+8. **Issue tracking:** Track all work in Linear (project: `auditmycode`) through `Todo` -> `In Progress` -> `In Review` -> `Done`. Reference exact issue IDs in commits and PRs only when directly addressed.
 
 ## Autonomy boundaries
 
@@ -56,7 +56,7 @@
 
 ## Tooling & references
 
-- **SDLC providers:** Source: GitHub (`gh` CLI or GitHub MCP). Issues: Linear (project: `codebase-deep-audit`). CI: GitHub Actions.
+- **SDLC providers:** Source: GitHub (`gh` CLI or GitHub MCP). Issues: Linear (project: `auditmycode`). CI: GitHub Actions.
 - **Vendored skills:** Load repository skills from `.agents/skills/` (linked at `.claude/skills/`; run `/reporig` to reconfigure workflows or update vendored packs).
 - **Workflow spine:** Follow `obra/superpowers` skills in `.agents/skills/` across discovery, planning, implementation, and review.
 - **Craft and domain packs:** Apply `cloudflare/security-audit-skill`, `blader/humanizer`, `vercel-labs/agent-skills#writing-guidelines` from `.agents/skills/`.
