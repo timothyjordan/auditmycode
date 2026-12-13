@@ -1,0 +1,18 @@
+{
+  "name": "auditmycode",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/how-it-works", "/how-it-works/"]
+  },
+  "routes": [
+    {
+      "pattern": "auditmycode.dev",
+      "custom_domain": true
+    }
+  ]
+}
