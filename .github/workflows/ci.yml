@@ -53,3 +53,23 @@ jobs:
           if (fields.compatibility && fields.compatibility.length > 500) throw new Error("Compatibility exceeds 500 chars");
           console.log("SKILL.md frontmatter valid:", Object.keys(fields).join(", "));
           '
+
+  site:
+    name: Build & verify AuditMyCode.dev site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Build static site
+        run: node site/build.mjs
+
+      - name: Run site verification tests
+        run: node --test site/site.test.mjs
