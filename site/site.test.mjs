@@ -37,6 +37,7 @@ test("build emits all required HTML, Markdown, discovery, font, and Cloudflare f
     "sitemap.xml",
     "favicon.svg",
     "og-image.svg",
+    "og-image.png",
     "_headers",
     "styles/main.css",
     "js/site.js",
@@ -51,6 +52,9 @@ test("build emits all required HTML, Markdown, discovery, font, and Cloudflare f
   for (const rel of required) {
     assert.equal(fs.existsSync(path.join(DIST_DIR, rel)), true, `Missing dist file: ${rel}`);
   }
+  const pngHeader = fs.readFileSync(path.join(DIST_DIR, "og-image.png")).subarray(0, 8);
+  assert.deepEqual([...pngHeader], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.match(readDist("index.html"), /property="og:image" content="https:\/\/auditmycode\.dev\/og-image\.png"/);
 });
 
 test("all internal href and src references across generated HTML resolve to existing files", () => {

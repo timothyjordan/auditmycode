@@ -258,11 +258,13 @@ function renderDocumentShell({ title, description, canonicalPath, currentPath, m
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${SITE_ORIGIN}/og-image.svg">
+  <meta property="og:image" content="${SITE_ORIGIN}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${SITE_ORIGIN}/og-image.svg">
+  <meta name="twitter:image" content="${SITE_ORIGIN}/og-image.png">
   <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
@@ -765,6 +767,7 @@ export function buildSite() {
   copyDir(path.join(SRC_DIR, "js"), path.join(DIST_DIR, "js"));
   fs.copyFileSync(path.join(SRC_DIR, "favicon.svg"), path.join(DIST_DIR, "favicon.svg"));
   fs.copyFileSync(path.join(SRC_DIR, "og-image.svg"), path.join(DIST_DIR, "og-image.svg"));
+  fs.copyFileSync(path.join(SRC_DIR, "og-image.png"), path.join(DIST_DIR, "og-image.png"));
 
   // Markdown sources + mirrors
   const indexMd = fs.readFileSync(path.join(SRC_DIR, "content", "index.md"), "utf8");
