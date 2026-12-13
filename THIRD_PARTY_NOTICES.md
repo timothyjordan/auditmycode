@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-The `codebase-deep-audit` skill under `skills/codebase-deep-audit/` is original work licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
+The `auditmycode` skill under `skills/auditmycode/` is original work licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
 
 This repository also vendors third-party agent skills under `.agents/skills/` for maintainer and contributor development workflows. All retained third-party skills are permissively licensed (MIT or Apache-2.0); their original copyright and license notices are reproduced below.
 
