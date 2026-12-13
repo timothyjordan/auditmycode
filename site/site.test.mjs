@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { buildSite } from "./build.mjs";
+import { buildSite, renderMarkdown } from "./build.mjs";
 import { SECURITY_HEADERS } from "./src/security-headers.mjs";
 import worker, { prefersMarkdown } from "./worker.mjs";
 
@@ -229,3 +229,33 @@ test("worker handles /how-it-works/ redirect, Accept: text/markdown negotiation,
     assert.equal(htmlRes.headers.get(k), v);
   }
 });
+
+test("renderMarkdown terminates cleanly on lone pipe lines and non-word code fence info strings", () => {
+  const sample = [
+    "# Sample",
+    "",
+    "| lone pipe line without separator",
+    "",
+    "```c++",
+    "int main() { return 0; }",
+    "```",
+    "",
+    "```bash title=example",
+    "echo ok",
+    "```",
+    "",
+    "Trailing paragraph."
+  ].join("\n");
+
+  const { title, html } = renderMarkdown(sample);
+  assert.equal(title, "Sample");
+  assert.match(html, /<p>\| lone pipe line without separator<\/p>/);
+  assert.match(html, /<span>c\+\+<\/span>/);
+  assert.match(html, /<span>bash<\/span>/);
+  assert.match(html, /<p>Trailing paragraph\.<\/p>/);
+
+  const xml = readDist("sitemap.xml");
+  const todayIso = new Date().toISOString().slice(0, 10);
+  assert.ok(xml.includes(`<lastmod>${todayIso}</lastmod>`), "sitemap.xml should use current build date");
+});
+

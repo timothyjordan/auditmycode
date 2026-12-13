@@ -72,8 +72,8 @@ export function renderMarkdown(markdown) {
       continue;
     }
 
-    // Fenced code block
-    const fence = line.match(/^```(\w*)\s*$/);
+    // Fenced code block (accepts arbitrary info strings like c++ or bash title=x)
+    const fence = line.match(/^```(\S*)(?:\s.*)?$/);
     if (fence) {
       const lang = fence[1] || "text";
       const codeLines = [];
@@ -82,7 +82,7 @@ export function renderMarkdown(markdown) {
         codeLines.push(lines[i]);
         i += 1;
       }
-      i += 1; // skip closing fence
+      if (i < lines.length) i += 1; // skip closing fence if present
       const codeBody = escapeHtml(codeLines.join("\n"));
       blocks.push(
         `<div class="code-block">` +
@@ -156,7 +156,7 @@ export function renderMarkdown(markdown) {
       continue;
     }
 
-    // Paragraph
+    // Paragraph (always consumes at least the current line to guarantee loop termination)
     const paraLines = [];
     while (
       i < lines.length &&
@@ -165,8 +165,12 @@ export function renderMarkdown(markdown) {
       !/^```/.test(lines[i]) &&
       !/^[-*]\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i]) &&
-      !lines[i].trim().startsWith("|")
+      !(lines[i].trim().startsWith("|") && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1].trim()))
     ) {
+      paraLines.push(lines[i].trim());
+      i += 1;
+    }
+    if (paraLines.length === 0) {
       paraLines.push(lines[i].trim());
       i += 1;
     }
@@ -719,18 +723,18 @@ Content negotiation: sending \`Accept: text/markdown\` to \`/\` or \`/how-it-wor
 }
 
 function renderSitemapXml() {
-  const today = "2026-12-13";
+  const buildDate = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${SITE_ORIGIN}/</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${buildDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>${SITE_ORIGIN}/how-it-works</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${buildDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

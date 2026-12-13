@@ -288,17 +288,50 @@ function initQuickStart() {
     });
   }
 
+  function selectFallback(el) {
+    if (!el || !window.getSelection) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  }
+
+  function showCopyFailed(btn) {
+    const orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    btn.textContent = "COPY FAILED";
+    window.clearTimeout(Number(btn.dataset.timerId || 0));
+    const timerId = window.setTimeout(() => {
+      btn.textContent = orig;
+    }, 1800);
+    btn.dataset.timerId = String(timerId);
+  }
+
   if (copyInstallBtn) {
     copyInstallBtn.addEventListener("click", async () => {
-      await copyText("npx skills add timothyjordan/auditmycode --skill auditmycode");
-      animateCopyButton(copyInstallBtn, "CO-CO-COPIED!");
+      const ok = await copyText("npx skills add timothyjordan/auditmycode --skill auditmycode");
+      if (ok) {
+        animateCopyButton(copyInstallBtn, "CO-CO-COPIED!");
+      } else {
+        const codeEl = copyInstallBtn.closest(".cmd-row")?.querySelector(".cmd-code");
+        selectFallback(codeEl);
+        showCopyFailed(copyInstallBtn);
+      }
     });
   }
 
   if (copyAgentBtn) {
     copyAgentBtn.addEventListener("click", async () => {
-      await copyText(agentCmd.textContent || "/auditmycode");
-      animateCopyButton(copyAgentBtn, "CO-CO-COPIED!");
+      const ok = await copyText(agentCmd.textContent || "/auditmycode");
+      if (ok) {
+        animateCopyButton(copyAgentBtn, "CO-CO-COPIED!");
+      } else {
+        selectFallback(agentCmd);
+        showCopyFailed(copyAgentBtn);
+      }
     });
   }
 }
@@ -309,8 +342,28 @@ function initDocCopyButtons() {
       const block = btn.closest(".code-block");
       const code = block ? block.querySelector("pre code") : null;
       if (!code) return;
-      await copyText(code.textContent || "");
-      animateCopyButton(btn, "CO-CO-COPIED!");
+      const ok = await copyText(code.textContent || "");
+      if (ok) {
+        animateCopyButton(btn, "CO-CO-COPIED!");
+      } else {
+        if (window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const sel = window.getSelection();
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.textContent = "COPY FAILED";
+        window.clearTimeout(Number(btn.dataset.timerId || 0));
+        const timerId = window.setTimeout(() => {
+          btn.textContent = orig;
+        }, 1800);
+        btn.dataset.timerId = String(timerId);
+      }
     });
   }
 }
