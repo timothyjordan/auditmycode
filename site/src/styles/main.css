@@ -456,7 +456,7 @@ a:hover {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
   padding-top: 36px;
@@ -465,11 +465,15 @@ a:hover {
 
 @media (min-width: 820px) {
   .hero-grid {
-    grid-template-columns: 4fr 8fr;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 32px;
     padding-top: 48px;
     padding-bottom: 52px;
   }
+}
+
+.hero-grid > * {
+  min-width: 0;
 }
 
 .poster-display {
@@ -495,6 +499,8 @@ a:hover {
 .hero-frame-wrap {
   display: flex;
   justify-content: center;
+  min-width: 0;
+  width: 100%;
 }
 
 @media (min-width: 820px) {
@@ -505,14 +511,15 @@ a:hover {
 
 .hero-frame {
   width: 100%;
-  max-width: 600px;
+  max-width: 660px;
+  min-width: 0;
   background: rgba(11, 13, 18, 0.96);
   border: 10px solid var(--color-frame-graphite);
   border-radius: var(--radius-xs);
   box-shadow:
     0 22px 48px rgba(0, 0, 0, 0.85),
     inset 0 0 0 2px var(--color-frame-bevel);
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -521,7 +528,7 @@ a:hover {
 @media (min-width: 768px) {
   .hero-frame {
     transform: rotate(-1.6deg);
-    padding: 28px;
+    padding: 26px;
   }
 }
 
@@ -552,6 +559,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .quickstart-head {
@@ -610,6 +618,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .qs-step-meta {
@@ -636,12 +645,13 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
   padding: 9px 12px;
   background: #040508;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.84375rem;
+  font-size: 0.78125rem;
 }
 
 .cmd-row.agent-row {
@@ -653,6 +663,8 @@ a:hover {
 }
 
 .cmd-code {
+  flex: 1 1 0;
+  min-width: 0;
   overflow-x: auto;
   white-space: nowrap;
   color: var(--color-ink-primary);
@@ -1082,9 +1094,13 @@ td code {
 
 .doc-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
-  padding-block: 40px 64px;
+  padding: 40px 0 64px;
+}
+
+.doc-layout > * {
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -1138,7 +1154,9 @@ td code {
 }
 
 .prose {
+  width: 100%;
   max-width: 68ch;
+  min-width: 0;
   color: var(--color-ink-secondary);
 }
 
@@ -1196,9 +1214,18 @@ td code {
   background: #171a24;
   border: 1px solid var(--color-border-subtle);
   color: var(--color-ink-primary);
+  overflow-wrap: anywhere;
+}
+
+td code {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .code-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 0 20px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
