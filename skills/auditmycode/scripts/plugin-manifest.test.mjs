@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -238,15 +239,55 @@ test("SKILL.md frontmatter and bundled script permissions satisfy Antigravity pl
   assert.equal(fields.license, "Apache-2.0");
   assert.ok(!fields.compatibility || fields.compatibility.length <= 500);
 
+  const inGitRepo =
+    spawnSync("git", ["rev-parse", "--is-inside-work-tree"], {
+      cwd: PLUGIN_ROOT,
+      encoding: "utf8",
+    }).status === 0;
+
   for (const script of ["prescan.sh", "validate-findings.mjs", "render-issue-body.mjs"]) {
     const stat = fs.statSync(path.join(SCRIPTS_DIR, script));
     assert.equal(
-      stat.mode & 0o755,
-      0o755,
-      `${script} must preserve executable 0755 permissions (got 0${(stat.mode & 0o777).toString(8)})`,
+      stat.mode & 0o100,
+      0o100,
+      `${script} must have owner execute bit set (got 0${(stat.mode & 0o777).toString(8)})`,
     );
+
+    if (inGitRepo) {
+      const relScript = path.posix.join("skills", "auditmycode", "scripts", script);
+      const lsRes = spawnSync("git", ["ls-files", "-s", "--", relScript], {
+        cwd: PLUGIN_ROOT,
+        encoding: "utf8",
+      });
+      assert.equal(lsRes.status, 0, lsRes.stderr);
+      const modeToken = lsRes.stdout.trim().split(/\s+/)[0];
+      assert.equal(
+        modeToken,
+        "100755",
+        `${relScript} must be tracked as git mode 100755 (got '${modeToken}')`,
+      );
+    }
   }
 });
+
+function snapshotTree(rootDir, baseDir = rootDir) {
+  const entries = fs.readdirSync(rootDir, { withFileTypes: true }).sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
+  const out = [];
+  for (const entry of entries) {
+    const full = path.join(rootDir, entry.name);
+    const rel = path.relative(baseDir, full);
+    if (entry.isDirectory()) {
+      out.push([rel, "dir", ""]);
+      out.push(...snapshotTree(full, baseDir));
+    } else {
+      const hash = crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex");
+      out.push([rel, "file", hash]);
+    }
+  }
+  return out;
+}
 
 test("bundled scripts execute cleanly from a read-only installed plugin directory", () => {
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "auditmycode-readonly-plugin-"));
@@ -266,8 +307,10 @@ test("bundled scripts execute cleanly from a read-only installed plugin director
       fs.copyFileSync(path.join(SCRIPTS_DIR, script), path.join(installedScripts, script));
     }
 
-    // Lock down the simulated ~/.gemini/config/plugins/auditmycode tree as read-only (0555).
+    // Lock down the simulated ~/.gemini/config/plugins/auditmycode tree as read-only (0555)
+    // and snapshot its contents so immutability is verified even when running as root (uid 0).
     chmodRecursive(installedPlugin, 0o555);
+    const beforeSnapshot = snapshotTree(installedPlugin);
 
     fs.writeFileSync(path.join(targetRepo, "src", "index.js"), "export const ok = true;\n");
     for (const tool of [
@@ -340,6 +383,13 @@ test("bundled scripts execute cleanly from a read-only installed plugin director
     const rendered = fs.readFileSync(issuePath, "utf8");
     assert.match(rendered, /AUD-001/);
     assert.match(rendered, /src\/index\.js:1-1/);
+
+    const afterSnapshot = snapshotTree(installedPlugin);
+    assert.deepEqual(
+      afterSnapshot,
+      beforeSnapshot,
+      "Bundled scripts must not create, modify, or delete files inside the installed plugin directory",
+    );
   } finally {
     chmodWritableRecursive(installedPlugin);
     fs.rmSync(tempRoot, { recursive: true, force: true });
