@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "auditmycode",
+  "displayName": "AuditMyCode",
+  "version": "1.0.0",
+  "description": "Run multi-stage, evidence-backed codebase audits across security, data storage, correctness, and architecture, with optional green-PR fixes.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/auditmycode Run a full read-only audit of this repository",
+    "/auditmycode Run a deep read-only audit focused on security and data storage",
+    "/auditmycode almost-yolo Audit this repository and fix confirmed issues in green PRs"
+  ],
+  "author": {
+    "name": "Timothy Jordan",
+    "url": "https://github.com/timothyjordan"
+  },
+  "homepage": "https://auditmycode.dev",
+  "repository": "https://github.com/timothyjordan/auditmycode",
+  "license": "Apache-2.0",
+  "keywords": [
+    "code-audit",
+    "security",
+    "static-analysis",
+    "code-review",
+    "architecture"
+  ]
+}
